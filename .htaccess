@@ -1,0 +1,17 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# If the requested file or directory doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route API requests to the appropriate PHP files
+RewriteRule ^api/register$ api/register.php [L]
+RewriteRule ^api/login$ api/login.php [L]
+RewriteRule ^api/logout$ api/logout.php [L]
+RewriteRule ^api/classes$ api/classes.php [L]
+RewriteRule ^api/classes/([0-9]+)$ api/classes.php?id=$1 [L]
+RewriteRule ^api/register-class$ api/register-class.php [L]
+
+# Redirect all other requests to index.html for SPA routing
+RewriteRule ^(?!api/).*$ index.html [L]
